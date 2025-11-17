@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>AboneOrtak Türkiye (Demo)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+
+  <style>
+    body {
+      background-color: #f5f5f7;
+    }
+    .card {
+      border-radius: 12px;
+    }
+    pre {
+      max-height: 260px;
+      overflow: auto;
+      background: #111827;
+      color: #e5e7eb;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+    .badge-service {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+    button.btn-link {
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">AboneOrtak TR Demo</a>
+    <span id="nav-user" class="navbar-text text-light small">Giriş yapılmadı</span>
+  </div>
+</nav>
+
+<div class="container mb-4">
+  <div class="row g-4">
+
+    <div class="col-lg-4">
+
+      <div class="card shadow-sm mb-3">
+        <div class="card-body">
+
+          <h5 class="card-title">1. Kullanıcı Girişi</h5>
+
+          <h6 class="fw-semibold">Kayıt Ol</h6>
+
+          <div class="mb-2">
+            <label class="form-label small">Email</label>
+            <input id="reg-email" type="email" class="form-control form-control-sm">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label small">Şifre</label>
+            <input id="reg-pass" type="password" class="form-control form-control-sm">
+          </div>
+
+          <button id="btn-register" class="btn btn-sm btn-outline-primary w-100 mb-3">Kayıt Ol</button>
+          <hr>
+
+          <h6 class="fw-semibold">Giriş Yap</h6>
+
+          <div class="mb-2">
+            <label class="form-label small">Email</label>
+            <input id="login-email" type="email" class="form-control form-control-sm">
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label small">Şifre</label>
+            <input id="login-pass" type="password" class="form-control form-control-sm">
+          </div>
+
+          <button id="btn-login" class="btn btn-sm btn-primary w-100">Giriş Yap</button>
+
+          <div class="mt-3 small">
+            <strong>Token:</strong>
+            <span id="token-status" class="badge bg-secondary">YOK</span>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <div class="col-lg-4">
+
+      <div class="card shadow-sm mb-3">
+        <div class="card-body">
+
+          <h5 class="card-title">2. Grup Oluştur</h5>
+
+          <div class="mb-2">
+            <label class="form-label small">Servis</label>
+            <input id="group-service" class="form-control form-control-sm" placeholder="Netflix">
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label small">Başlık</label>
+            <input id="group-title" class="form-control form-control-sm" placeholder="Netflix Aile 4 Kişi">
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label small">Açıklama</label>
+            <input id="group-desc" class="form-control form-control-sm" placeholder="4K Ultra HD">
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label small">Toplam Slot</label>
+            <input id="group-slots" type="number" class="form-control form-control-sm" value="4">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label small">Toplam Fiyat (TL)</label>
+            <input id="group-price" type="number" class="form-control form-control-sm" value="200">
+          </div>
+
+          <button id="btn-create-group" class="btn btn-sm btn-success w-100">Grup Oluştur</button>
+
+        </div>
+      </div>
+
+
+      <div class="card shadow-sm">
+        <div class="card-body">
+
+          <h5 class="card-title">4. Benim Gruplarım</h5>
+
+          <button id="btn-load-my-groups" class="btn btn-sm btn-outline-secondary w-100 mb-2">
+            Gruplarımı Getir
+          </button>
+
+          <div id="my-groups-list" class="small text-muted">
+            Henüz grup yok.
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+
+
+    <div class="col-lg-4">
+
+      <div class="card shadow-sm mb-3">
+        <div class="card-body">
+
+          <div class="d-flex justify-content-between">
+            <h5 class="card-title">3. Açık Gruplar</h5>
+            <button id="btn-load-groups" class="btn btn-sm btn-outline-primary">Yenile</button>
+          </div>
+
+          <div id="groups-list" class="small text-muted">
+            Liste boş.
+          </div>
+
+        </div>
+      </div>
+
+
+      <div class="card shadow-sm mb-3">
+        <div class="card-body">
+
+          <h5 class="card-title">Grup Detayı</h5>
+
+          <div id="group-detail-meta" class="small text-muted">
+            Henüz bir grup seçilmedi.
+          </div>
+
+          <div class="mt-2">
+            <strong>Üyeler:</strong>
+            <ul id="group-detail-members" class="small mt-1 mb-0"></ul>
+          </div>
+
+        </div>
+      </div>
+
+
+      <div class="card shadow-sm">
+        <div class="card-body">
+
+          <h6 id="output-title">Sonuç</h6>
+
+          <pre id="output-body">JSON cevaplar burada görünecek…</pre>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+let accessToken = null;
+
+const outputTitle = document.getElementById("output-title");
+const outputBody  = document.getElementById("output-body");
+const groupsList  = document.getElementById("groups-list");
+const myGroupsList = document.getElementById("my-groups-list");
+const groupDetailMeta = document.getElementById("group-detail-meta");
+const groupDetailMembers = document.getElementById("group-detail-members");
+
+function showOutput(title, payload) {
+  outputTitle.textContent = title;
+  outputBody.textContent  = JSON.stringify(payload, null, 2);
+}
+
+function setToken(token, email) {
+  accessToken = token;
+  const badge = document.getElementById("token-status");
+  const user  = document.getElementById("nav-user");
+
+  if (token) {
+    badge.className = "badge bg-success";
+    badge.textContent = "ALINDI";
+    user.textContent = "Giriş yapıldı: " + email;
+  } else {
+    badge.className = "badge bg-secondary";
+    badge.textContent = "YOK";
+    user.textContent = "Giriş yapılmadı";
+  }
+}
+
+
+/* ---------------------- AUTH ---------------------- */
+
+async function registerUser() {
+  const email = document.getElementById("reg-email").value;
+  const password = document.getElementById("reg-pass").value;
+
+  const res = await fetch("/auth/register", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password })
+  });
+
+  const data = await res.json().catch(() => ({}));
+  showOutput("Kayıt Ol (status " + res.status + ")", data);
+}
+
+async function loginUser() {
+  const email = document.getElementById("login-email").value;
+  const password = document.getElementById("login-pass").value;
+
+  const res = await fetch("/auth/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password })
+  });
+
+  const data = await res.json().catch(() => ({}));
+
+  if (data.access_token) {
+    setToken(data.access_token, data.user?.email);
+  }
+
+  showOutput("Giriş Yap (status " + res.status + ")", data);
+}
+
+
+/* ---------------------- GROUP CREATE ---------------------- */
+
+async function createGroup() {
+  if (!accessToken) return showOutput("Grup Oluştur", { error: "Giriş gerekli" });
+
+  const body = {
+    service_name: document.getElementById("group-service").value,
+    title: document.getElementById("group-title").value,
+    description: document.getElementById("group-desc").value,
+    total_slots: document.getElementById("group-slots").value,
+    price_total: document.getElementById("group-price").value,
+  };
+
+  const res = await fetch("/groups", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer " + accessToken
+    },
+    body: JSON.stringify(body)
+  });
+
+  const data = await res.json().catch(() => ({}));
+  showOutput("Grup Oluştur (status " + res.status + ")", data);
+
+  if (res.ok) {
+    loadGroups();
+    loadMyGroups();
+  }
+}
+
+
+/* ---------------------- LIST GROUPS ---------------------- */
+
+function renderGroups(groups) {
+  if (!groups.length) {
+    groupsList.innerHTML = "<span class='text-muted small'>Hiç grup yok.</span>";
+    return;
+  }
+
+  groupsList.innerHTML = groups.map(g => `
+    <div class="border rounded-3 p-2 mb-2 bg-white">
+
+      <div class="d-flex justify-content-between">
+        <div>
+          <span class="badge bg-info text-dark badge-service">${g.service_name}</span>
+          <div class="fw-semibold">
+            <button class="btn btn-link p-0" onclick="loadGroupDetail(${g.id})">
+              ${g.title}
+            </button>
+          </div>
+          <div class="small text-muted">${g.description}</div>
+        </div>
+
+        <div class="text-end small">
+          <div><strong>${g.price_per_slot} TL</strong> / kişi</div>
+          <div>${g.used_slots}/${g.total_slots} dolu</div>
+        </div>
+      </div>
+
+      <div class="mt-2 d-flex justify-content-between">
+        <button class="btn btn-sm btn-outline-secondary"
+                onclick="loadGroupDetail(${g.id})">Detay</button>
+
+        <button class="btn btn-sm btn-outline-success"
+                onclick="joinGroup(${g.id})">Katıl</button>
+      </div>
+
+    </div>
+  `).join("");
+}
+
+async function loadGroups() {
+  const res = await fetch("/groups");
+  const data = await res.json().catch(()=>[]);
+  showOutput("Grupları Listele (status " + res.status + ")", data);
+  renderGroups(data);
+}
+
+
+/* ---------------------- MY GROUPS ---------------------- */
+
+async function loadMyGroups() {
+  if (!accessToken) return;
+
+  const res = await fetch("/groups/my", {
+    headers: { "Authorization": "Bearer " + accessToken }
+  });
+
+  const data = await res.json().catch(() => []);
+  showOutput("Benim Gruplarım (status " + res.status + ")", data);
+
+  myGroupsList.innerHTML = data.map(g => `
+    <div>${g.title} (${g.service_name})</div>
+  `).join("") || "<span class='text-muted small'>Yok</span>";
+}
+
+
+/* ---------------------- GROUP DETAIL ---------------------- */
+
+function renderGroupDetail(g) {
+  if (!g) {
+    groupDetailMeta.textContent = "Seçim yok.";
+    groupDetailMembers.innerHTML = "";
+    return;
+  }
+
+  groupDetailMeta.innerHTML = `
+    <div><span class="badge bg-info text-dark">${g.service_name}</span></div>
+    <div><strong>${g.title}</strong></div>
+    <div class="small text-muted">${g.description}</div>
+    <div class="small mt-1">
+      Fiyat: <strong>${g.price_per_slot} TL</strong> / kişi<br>
+      Slot: ${g.used_slots}/${g.total_slots} dolu<br>
+      Grup ID: ${g.id}
+    </div>
+  `;
+
+  groupDetailMembers.innerHTML = g.members
+    .map(m => `<li>${m.user_email} <span class="badge bg-secondary">${m.role}</span></li>`)
+    .join("");
+}
+
+async function loadGroupDetail(id) {
+  const res = await fetch("/groups/" + id);
+  const data = await res.json().catch(()=>{});
+  showOutput("Grup Detayı (status " + res.status + ")", data);
+  renderGroupDetail(data);
+}
+
+
+<script>
+/* ---------------------- JOIN GROUP ---------------------- */
+
+async function joinGroup(id) {
+  if (!accessToken)
+    return showOutput("Join", { error: "Giriş gerekli" });
+
+  const res = await fetch(`/groups/${id}/join`, {
+    method: "POST",
+    headers: { "Authorization": "Bearer " + accessToken }
+  });
+
+  const data = await res.json().catch(()=>{});
+  showOutput("Gruba Katıl (status " + res.status + ")", data);
+
+  // === YENİ KISIM ===
+  // Eğer Iyzico'dan 'payment_page_url' geldiyse,
+  // kullanıcıyı otomatik olarak o sayfaya yönlendir.
+  if (data.payment_page_url) {
+
+    // Yönlendirmeden önce 3 saniye bekle (kullanıcı JSON'u görebilsin diye)
+    outputTitle.textContent += " ... 3sn içinde ödemeye yönlendiriliyor ...";
+
+    setTimeout(() => {
+      window.location.href = data.payment_page_url;
+    }, 3000);
+  }
+  // === YENİ KISIM BİTTİ ===
+}
+
+
+/* EVENT LISTENERS */
+document.getElementById("btn-register").onclick = registerUser;
+document.getElementById("btn-login").onclick = loginUser;
+document.getElementById("btn-create-group").onclick = createGroup;
+document.getElementById("btn-load-groups").onclick = loadGroups;
+document.getElementById("btn-load-my-groups").onclick = loadMyGroups;
+
+</script>
+
+</body>
+</html>
